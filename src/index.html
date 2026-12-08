@@ -7,7 +7,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Braian Melquíades Elétrica: instalações e manutenção em Betim, Contagem e algumas regiões de Belo Horizonte. Solicite um orçamento pelo WhatsApp." />
     <meta name="theme-color" content="#0a0f17" />
+    <link rel="canonical" href="https://braian-eletrica.vercel.app/" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Braian Melquíades Elétrica" />
+    <meta property="og:title" content="Braian Melquíades Elétrica | Soluções elétricas com segurança" />
+    <meta property="og:description" content="Instalações e manutenção elétrica em Betim, Contagem e algumas regiões de Belo Horizonte. Peça seu orçamento pelo WhatsApp." />
+    <meta property="og:url" content="https://braian-eletrica.vercel.app/" />
+    <meta property="og:image" content="https://braian-eletrica.vercel.app/imagens/compartilhamento.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Braian Melquíades Elétrica — instalações e manutenção. Um raio amarelo se destaca sobre a imagem de um quadro elétrico." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Braian Melquíades Elétrica | Soluções elétricas com segurança" />
+    <meta name="twitter:description" content="Eletricista em Betim, Contagem e algumas regiões de Belo Horizonte. Solicite seu orçamento pelo WhatsApp." />
+    <meta name="twitter:image" content="https://braian-eletrica.vercel.app/imagens/compartilhamento.jpg" />
+    <meta name="twitter:image:alt" content="Braian Melquíades Elétrica — instalações e manutenção, com um raio amarelo sobre a imagem de um quadro elétrico." />
     <link rel="icon" type="image/svg+xml" href="marca.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Electrician",
+        "name": "Braian Melquíades Elétrica",
+        "url": "https://braian-eletrica.vercel.app/",
+        "image": "https://braian-eletrica.vercel.app/imagens/compartilhamento.jpg",
+        "telephone": "+55 31 99292-7471",
+        "email": "braianmelquiades9@gmail.com",
+        "areaServed": ["Betim, MG", "Contagem, MG", "Algumas regiões de Belo Horizonte, MG"],
+        "sameAs": ["https://www.instagram.com/braianmelquiades_eletrica/"]
+      }
+    </script>
+    <script>
+      performance.mark('inicio-abertura');
+      try {
+        const navegacao = performance.getEntriesByType('navigation')[0];
+        if (navegacao?.type !== 'reload' && sessionStorage.getItem('braian-abertura-vista')) {
+          document.documentElement.classList.add('abertura-vista');
+        }
+      } catch {
+        // The page still works when session storage is unavailable.
+      }
+    </script>
     <style>
       html:has(#abertura) { overflow: hidden; }
 
@@ -16,14 +57,12 @@
         inset: 0;
         z-index: 2147483647;
         display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: 18px;
-        overflow: hidden;
+        place-items: center;
+        padding: 20px;
+        overflow: auto;
         isolation: isolate;
         background: #0a0f17;
         color: #ffd536;
-        touch-action: none;
       }
 
       #abertura::before {
@@ -61,6 +100,49 @@
       }
 
       .abertura-corrente--secundaria { animation-delay: .18s; }
+
+      .abertura-visual, .abertura-contato {
+        grid-area: 1 / 1;
+        min-width: 0;
+        text-align: center;
+      }
+
+      .abertura-visual {
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+        animation: ocultar-abertura 3s step-end forwards;
+        animation-duration: 3s !important;
+      }
+
+      .abertura-contato {
+        visibility: hidden;
+        max-width: 24rem;
+        color: #f7f8fa;
+        font: 1rem / 1.5 system-ui, sans-serif;
+        animation: mostrar-contato 3s step-end forwards;
+        animation-duration: 3s !important;
+      }
+
+      .abertura-contato strong { font-size: 1.25rem; }
+      .abertura-contato p { margin: 10px 0 18px; }
+
+      .abertura-contato a {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 8px;
+        background: #ffd536;
+        color: #0a0f17;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .abertura-contato a:is(:hover, :focus-visible) { background: #ffe471; }
+      .abertura-falhou .abertura-visual { display: none; }
+      .abertura-falhou .abertura-contato { visibility: visible; animation-name: none; }
+
+      @keyframes ocultar-abertura { to { visibility: hidden; } }
+      @keyframes mostrar-contato { to { visibility: visible; } }
 
       .abertura-simbolo {
         position: relative;
@@ -132,16 +214,27 @@
         to { clip-path: inset(0); }
       }
 
+      .abertura-vista .abertura-corrente,
+      .abertura-vista .abertura-simbolo::before,
+      .abertura-vista .abertura-medidor { display: none; }
+      .abertura-vista :is(.abertura-simbolo svg, .abertura-marca) { animation: none; }
+      .abertura-vista .abertura-simbolo svg { fill: currentColor; }
+
       @media (prefers-reduced-motion: reduce) {
         .abertura-corrente, .abertura-simbolo::before, .abertura-medidor { display: none; }
         .abertura-simbolo svg, .abertura-marca { animation: none; }
         .abertura-simbolo svg { fill: currentColor; }
       }
     </style>
-    <noscript><style>#abertura { display: none; }</style></noscript>
+    <noscript>
+      <style>
+        .abertura-visual, .abertura-corrente { display: none; }
+        .abertura-contato { visibility: visible; animation-name: none; }
+      </style>
+    </noscript>
   </head>
   <body>
-    <div id="abertura" role="status" aria-label="Carregando a página">
+    <div id="abertura">
       <svg class="abertura-circuito" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <path id="trilha-superior" pathLength="1" d="M-20 110h247l61 61h70l74 74" />
@@ -162,15 +255,21 @@
           <use href="#trilha-esquerda" /><use href="#trilha-direita" />
         </g>
       </svg>
-      <div class="abertura-simbolo" aria-hidden="true">
-        <svg viewBox="0 0 40 40" focusable="false">
-          <path d="M23.5 5 10.5 22h8L15 35l14.5-19h-9L23.5 5Z" pathLength="1" />
-        </svg>
+      <div class="abertura-visual" role="status" aria-label="Carregando a página">
+        <div class="abertura-simbolo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <path d="M23.5 5 10.5 22h8L15 35l14.5-19h-9L23.5 5Z" pathLength="1" />
+          </svg>
+        </div>
+        <span class="abertura-marca" aria-hidden="true">Braian Melquíades Elétrica</span>
+        <span class="abertura-medidor" aria-hidden="true"></span>
       </div>
-      <span class="abertura-marca" aria-hidden="true">Braian Melquíades Elétrica</span>
-      <span class="abertura-medidor" aria-hidden="true"></span>
+      <section class="abertura-contato" aria-labelledby="titulo-contato-reserva">
+        <strong id="titulo-contato-reserva">Braian Melquíades Elétrica</strong>
+        <p>Instalações e manutenção elétrica em Betim, Contagem e algumas regiões de Belo Horizonte.</p>
+        <a id="whatsapp-reserva" href="https://wa.me/5531992927471?text=Ol%C3%A1%2C%20Braian!%20Vi%20seu%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </section>
     </div>
-    <noscript>Ative o JavaScript para visualizar a página da Braian Melquíades Elétrica.</noscript>
     <app-root inert></app-root>
   </body>
 </html>

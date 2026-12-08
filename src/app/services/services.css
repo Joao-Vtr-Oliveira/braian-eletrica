@@ -44,30 +44,18 @@
   box-shadow: 0 12px 28px rgb(23 27 34 / .1);
 }
 
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 17px;
-}
-
 .service-icon {
   display: grid;
   place-items: center;
   width: 48px;
   aspect-ratio: 1;
+  margin-bottom: 17px;
   border-radius: 9px;
   background: #fff2b8;
   transition: background-color .22s ease;
 }
 
 .service-card:is(:hover, :focus-within) .service-icon { background-color: var(--yellow); }
-
-.service-number {
-  color: var(--ink-muted);
-  font: 600 .75rem var(--mono);
-  letter-spacing: .12em;
-}
 
 .service-card h3 { font-size: clamp(1.125rem, 2.2vw, 1.43rem); }
 
@@ -102,5 +90,5 @@
 @media (min-width: 700px) {
   .section-intro { grid-template-columns: 1fr auto; align-items: end; margin-bottom: 34px; }
   .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .card-top { margin-bottom: 23px; }
+  .service-icon { margin-bottom: 23px; }
 }

@@ -29,19 +29,33 @@ export class App {
         return;
       }
 
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reserveLink = document.getElementById('whatsapp-reserva');
       const dismiss = () => {
+        const restoreContactFocus = reserveLink !== null && document.activeElement === reserveLink;
         preloader.remove();
         root.inert = false;
+        if (restoreContactFocus) {
+          root.querySelector<HTMLAnchorElement>('.hero-actions a')?.focus({ preventScroll: true });
+        }
+        try {
+          sessionStorage.setItem('braian-abertura-vista', '1');
+        } catch {
+          // A blocked storage API must not prevent the page from opening.
+        }
       };
 
-      // Keep the bolt visible even if Angular renders immediately from cache.
-      window.setTimeout(() => {
-        if (reducedMotion) {
-          dismiss();
-          return;
-        }
+      const startedAt = performance.getEntriesByName('inicio-abertura', 'mark')[0]?.startTime;
+      const elapsed = startedAt === undefined ? 0 : performance.now() - startedAt;
+      if (
+        document.documentElement.classList.contains('abertura-vista') ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        (reserveLink && getComputedStyle(reserveLink).visibility === 'visible')
+      ) {
+        dismiss();
+        return;
+      }
 
+      window.setTimeout(() => {
         const reveal = preloader.animate(
           [
             { clipPath: 'polygon(-24% 0, 100% 0, 100% 100%, 0% 100%)' },
@@ -50,7 +64,7 @@ export class App {
           { duration: 380, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' },
         );
         void reveal.finished.then(dismiss, dismiss);
-      }, reducedMotion ? 400 : 1200);
+      }, Math.max(0, 1_200 - elapsed));
     });
   }
 }

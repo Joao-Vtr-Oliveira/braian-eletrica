@@ -50,7 +50,8 @@
 
 .contact .energy-cta {
   --cta-delay: 1.55s;
-  --cta-halo: rgb(100 62 5 / .45);
+  --cta-halo: rgb(73 44 0 / .58);
+  --cta-sheen: rgb(255 213 54 / .33);
 }
 
 .contact-links {

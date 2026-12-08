@@ -19,6 +19,8 @@ npm run build
 
 Publique os arquivos de `dist/braian-eletrica/browser/` em uma hospedagem estática.
 
-Os dados de contato e a mensagem padrão do WhatsApp ficam em `src/app/shared/contact-details.ts`.
+O endereço público é `https://braian-eletrica.vercel.app/`. A URL canônica e os metadados de compartilhamento ficam em `src/index.html` e já são incluídos no build.
+
+A imagem de compartilhamento fica em `public/imagens/compartilhamento.jpg`. Os dados de contato ficam em `src/app/shared/contact-details.ts` e são repetidos no HTML inicial (`src/index.html`) para que o WhatsApp funcione mesmo sem o Angular.
 
 Fotografias ilustrativas: [quadro elétrico](https://www.pexels.com/photo/257736/) e [multímetro](https://www.pexels.com/photo/10185562/), do Pexels.

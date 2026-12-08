@@ -8,7 +8,46 @@
   gap: 28px 70px;
 }
 
-.about-copy h2 span { color: var(--yellow); }
+.about-copy h2 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .17em;
+}
+
+.about-name-word {
+  display: inline-block;
+  color: var(--name-color, var(--white));
+}
+
+.about-surname {
+  --name-color: var(--yellow);
+  --name-flare: #fffdf1;
+  --name-delay: .5s;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .about-name-word {
+      background: linear-gradient(
+        107deg,
+        var(--name-color, var(--white)) 39%,
+        #fff0ab 46%,
+        var(--name-flare, var(--yellow)) 50%,
+        #fff0ab 54%,
+        var(--name-color, var(--white)) 61%
+      ) 100% 50% / 280% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: name-sweep 3.8s ease-in-out var(--name-delay, .15s) infinite;
+      animation-play-state: var(--energy-play-state, running);
+    }
+
+    @keyframes name-sweep {
+      10% { filter: drop-shadow(0 0 .12em rgb(255 213 54 / .55)); }
+      20%, 100% { background-position-x: 0%; filter: none; }
+    }
+  }
+}
 
 .about-copy > p:last-child {
   max-width: 48ch;

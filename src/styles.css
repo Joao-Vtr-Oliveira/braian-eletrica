@@ -145,7 +145,25 @@ svg { flex-shrink: 0; vertical-align: middle; }
     to, 24% { background-position-x: 160%; }
   }
 
-  .energy-cta { position: relative; }
+  .energy-cta {
+    position: relative;
+    isolation: isolate;
+    animation: cta-activate var(--cta-cycle) ease-out var(--cta-delay, 1.84s) infinite;
+    animation-play-state: var(--energy-play-state, running);
+  }
+
+  .energy-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent, var(--cta-sheen, rgb(255 255 255 / .67)), transparent)
+      -60% 0 / 35% 100% no-repeat;
+    animation: cta-sheen var(--cta-cycle) linear var(--cta-delay, 1.84s) infinite;
+    animation-play-state: var(--energy-play-state, running);
+  }
 
   .energy-cta::after {
     content: '';
@@ -169,6 +187,15 @@ svg { flex-shrink: 0; vertical-align: middle; }
     0% { opacity: 0; scale: .98; }
     3% { opacity: .9; }
     14%, 100% { opacity: 0; scale: 1.055; }
+  }
+
+  @keyframes cta-activate {
+    0%, 13%, 100% { scale: 1; }
+    4% { scale: 1.045; }
+  }
+
+  @keyframes cta-sheen {
+    17%, 100% { background-position-x: 160%; }
   }
 
   @keyframes cta-icon {

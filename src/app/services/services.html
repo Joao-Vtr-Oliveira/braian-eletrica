@@ -8,12 +8,9 @@
       <p>Da instalação de um novo ponto de energia à correção de uma falha, conte com atendimento profissional.</p>
     </div>
     <div class="service-grid">
-      @for (service of services; track service.title; let index = $index) {
+      @for (service of services; track service.title) {
         <article class="service-card energy-trail" appReveal>
-          <div class="card-top">
-            <span class="service-icon"><svg [lucideIcon]="service.icon" aria-hidden="true"></svg></span>
-            <span class="service-number" aria-hidden="true">/ 0{{ index + 1 }}</span>
-          </div>
+          <span class="service-icon"><svg [lucideIcon]="service.icon" aria-hidden="true"></svg></span>
           <h3>{{ service.title }}</h3>
           <p>{{ service.description }}</p>
           <a [href]="whatsapp" target="_blank" rel="noopener" [attr.aria-label]="'Pedir orçamento: ' + service.title">
