@@ -41,10 +41,16 @@
 .contact-circuit path { opacity: .22; }
 
 .contact-circuit .circuit-pulse {
-  --pulse-delay: 2.8s;
+  --pulse-cycle: var(--cta-cycle);
+  --pulse-delay: .45s;
   --pulse-opacity: .72;
   stroke: #935a09;
   stroke-width: 2.5;
+}
+
+.contact .energy-cta {
+  --cta-delay: 1.55s;
+  --cta-halo: rgb(100 62 5 / .45);
 }
 
 .contact-links {

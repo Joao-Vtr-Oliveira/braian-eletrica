@@ -16,6 +16,7 @@
 .circuit-echo { stroke-width: 1; opacity: .33; }
 
 .hero-circuit .circuit-pulse {
+  --pulse-cycle: var(--cta-cycle);
   --pulse-opacity: .82;
   stroke: #fff9c7;
   stroke-width: 4;
@@ -43,13 +44,13 @@
     box-shadow: 0 0 10px rgb(255 213 54 / .38);
     pointer-events: none;
     opacity: 0;
-    animation: benefit-signal var(--energy-cycle) ease-out infinite;
-    animation-delay: var(--signal-delay, 1.85s);
+    animation: benefit-signal var(--cta-cycle) ease-out infinite;
+    animation-delay: var(--signal-delay, 1.2s);
     animation-play-state: var(--energy-play-state, running);
   }
 
-  .hero-benefits li:nth-child(2) { --signal-delay: 2.17s; }
-  .hero-benefits li:nth-child(3) { --signal-delay: 2.49s; }
+  .hero-benefits li:nth-child(2) { --signal-delay: 1.48s; }
+  .hero-benefits li:nth-child(3) { --signal-delay: 1.76s; }
 
   @keyframes benefit-signal {
     0% { opacity: 0; scale: .65; }

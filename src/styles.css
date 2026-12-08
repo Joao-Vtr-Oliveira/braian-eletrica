@@ -17,6 +17,7 @@
   --gutter: clamp(16px, 5vw, 80px);
   --header-height: 65px;
   --energy-cycle: 7.5s;
+  --cta-cycle: 4.8s;
   font-family: 'Manrope Variable', system-ui, sans-serif;
   color: var(--white);
   background: var(--night);
@@ -117,7 +118,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
 
 @media (prefers-reduced-motion: no-preference) {
   .circuit-pulse {
-    animation: energy-pulse var(--energy-cycle) linear var(--pulse-delay, 0s) infinite;
+    animation: energy-pulse var(--pulse-cycle, var(--energy-cycle)) linear var(--pulse-delay, 0s) infinite;
     animation-play-state: var(--energy-play-state, running);
   }
 
@@ -142,6 +143,37 @@ svg { flex-shrink: 0; vertical-align: middle; }
 
   @keyframes energy-trail {
     to, 24% { background-position-x: 160%; }
+  }
+
+  .energy-cta { position: relative; }
+
+  .energy-cta::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid #fff3b5;
+    border-radius: inherit;
+    box-shadow: 0 0 16px var(--cta-halo, rgb(255 213 54 / .65));
+    opacity: 0;
+    pointer-events: none;
+    animation: cta-charge var(--cta-cycle) ease-out var(--cta-delay, 1.84s) infinite;
+    animation-play-state: var(--energy-play-state, running);
+  }
+
+  .energy-cta .social-icon {
+    animation: cta-icon var(--cta-cycle) ease-out var(--cta-delay, 1.84s) infinite;
+    animation-play-state: var(--energy-play-state, running);
+  }
+
+  @keyframes cta-charge {
+    0% { opacity: 0; scale: .98; }
+    3% { opacity: .9; }
+    14%, 100% { opacity: 0; scale: 1.055; }
+  }
+
+  @keyframes cta-icon {
+    0%, 12%, 100% { scale: 1; }
+    4% { scale: 1.14; }
   }
 }
 
