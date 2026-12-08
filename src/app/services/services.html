@@ -9,7 +9,7 @@
     </div>
     <div class="service-grid">
       @for (service of services; track service.title; let index = $index) {
-        <article class="service-card" appReveal>
+        <article class="service-card energy-trail" appReveal>
           <div class="card-top">
             <span class="service-icon"><svg [lucideIcon]="service.icon" aria-hidden="true"></svg></span>
             <span class="service-number" aria-hidden="true">/ 0{{ index + 1 }}</span>

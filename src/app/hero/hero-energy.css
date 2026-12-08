@@ -1,0 +1,59 @@
+.hero-circuit {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: -32px;
+  width: 54%;
+  height: 100%;
+  pointer-events: none;
+  stroke: var(--yellow);
+  stroke-width: 2;
+  opacity: .8;
+  filter: drop-shadow(0 0 6px rgb(255 213 54 / .58));
+  mask-image: linear-gradient(transparent, black 32%);
+}
+
+.circuit-echo { stroke-width: 1; opacity: .33; }
+
+.hero-circuit .circuit-pulse {
+  --pulse-opacity: .82;
+  stroke: #fff9c7;
+  stroke-width: 4;
+}
+
+.benefit-icon { position: relative; }
+
+@media (min-width: 760px) {
+  .hero-circuit {
+    right: 24%;
+    width: 52%;
+    mask-image: linear-gradient(black 77%, transparent);
+  }
+
+  .hero-circuit .circuit-pulse { --pulse-opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .benefit-icon::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 1px solid var(--yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgb(255 213 54 / .38);
+    pointer-events: none;
+    opacity: 0;
+    animation: benefit-signal var(--energy-cycle) ease-out infinite;
+    animation-delay: var(--signal-delay, 1.85s);
+    animation-play-state: var(--energy-play-state, running);
+  }
+
+  .hero-benefits li:nth-child(2) { --signal-delay: 2.17s; }
+  .hero-benefits li:nth-child(3) { --signal-delay: 2.49s; }
+
+  @keyframes benefit-signal {
+    0% { opacity: 0; scale: .65; }
+    3% { opacity: .78; }
+    10%, 100% { opacity: 0; scale: 1.5; }
+  }
+}

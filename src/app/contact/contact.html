@@ -1,6 +1,8 @@
 <section id="contato" class="contact section-space" aria-labelledby="titulo-contato" tabindex="-1">
-  <svg class="contact-circuit" viewBox="0 0 525 540" fill="none" aria-hidden="true">
-    <path d="M515 -24 171 269H341L61 553M469 -24 124 269H295L15 553" />
+  <svg class="contact-circuit" viewBox="0 0 525 540" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <path id="trilha-contato" d="M515 -24 171 269H341L61 553" pathLength="100" />
+    <path d="M469 -24 124 269H295L15 553" />
+    <use href="#trilha-contato" class="circuit-pulse" />
   </svg>
 
   <div class="container contact-grid">

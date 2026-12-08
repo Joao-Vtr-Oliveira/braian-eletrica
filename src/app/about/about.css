@@ -32,6 +32,21 @@
   border-radius: 12px;
 }
 
+.about-image-trace {
+  position: absolute;
+  inset: 12px 0 0 12px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px var(--yellow));
+}
+
+.about-image-trace .circuit-pulse {
+  --pulse-delay: .9s;
+  stroke: #fff4ae;
+  stroke-width: .55;
+}
+
 .about-image .image-frame {
   position: relative;
   border-radius: 12px;
@@ -58,6 +73,7 @@
 }
 
 .benefits {
+  --trail-delay: 3.25s;
   margin-top: 30px;
   border-top: 1px solid var(--line);
   padding-top: 20px;

@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, Component, ElementRef, inject } from '@angular/core';
-import { LucideArrowUp } from '@lucide/angular';
+import { afterNextRender, Component, ElementRef, inject, signal } from '@angular/core';
+import { LucideArrowUp, LucidePause, LucidePlay } from '@lucide/angular';
 import { About } from './about/about';
 import { Contact } from './contact/contact';
 import { Header } from './header/header';
@@ -10,12 +10,13 @@ import { Brand } from './shared/brand';
 
 @Component({
   selector: 'app-root',
-  imports: [About, Brand, Contact, Header, Hero, Services, LucideArrowUp],
+  imports: [About, Brand, Contact, Header, Hero, Services, LucideArrowUp, LucidePause, LucidePlay],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   protected readonly year = new Date().getFullYear();
+  protected readonly effectsPaused = signal(false);
 
   constructor() {
     const document = inject(DOCUMENT);

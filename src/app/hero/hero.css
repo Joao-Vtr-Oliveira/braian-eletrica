@@ -76,32 +76,15 @@ h1 em {
   object-position: center 54%;
 }
 
-.hero-media::after, .hero-circuit { pointer-events: none; }
-
 .hero-media::after {
   content: '';
+  pointer-events: none;
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, var(--night), transparent 48%, rgb(10 15 23 / .48)),
               linear-gradient(105deg, rgb(9 17 29 / .46), transparent 70%);
 }
 
-.hero-circuit {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  right: -32px;
-  width: 54%;
-  height: 100%;
-  stroke: var(--yellow);
-  stroke-width: 2;
-  opacity: .85;
-  filter: drop-shadow(0 0 8px rgb(255 213 54 / .65));
-  animation: circuit-glow 4s ease-in-out;
-  mask-image: linear-gradient(transparent, black 32%);
-}
-
-.circuit-echo { stroke-width: 1; opacity: .33; }
 .hero-marker { display: none; }
 
 .hero-benefits {
@@ -136,7 +119,7 @@ h1 em {
   border-left: 1px solid var(--line);
 }
 
-.hero-benefits svg { width: 19px; height: 19px; color: var(--yellow); }
+.hero-benefits svg { display: block; width: 19px; height: 19px; color: var(--yellow); }
 
 @media (hover: hover) {
   .hero-benefits li:hover {
@@ -151,10 +134,6 @@ h1 em {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-benefits li:hover svg { transform: translateY(-3px) scale(1.14); }
-}
-
-@keyframes circuit-glow {
-  50% { opacity: .5; }
 }
 
 @media (min-width: 760px) {
@@ -176,13 +155,6 @@ h1 em {
     background: linear-gradient(90deg, var(--night) 1%, rgb(10 15 23 / .87) 19%, rgb(10 15 23 / .35) 47%, transparent 77%),
                 linear-gradient(0deg, rgb(10 15 23 / .74), transparent 39%),
                 linear-gradient(180deg, rgb(10 15 23 / .24), transparent 30%);
-  }
-
-  .hero-circuit {
-    right: 24%;
-    width: 52%;
-    opacity: .76;
-    mask-image: linear-gradient(black 0%, black 75%, transparent);
   }
 
   .hero-marker {
@@ -208,5 +180,6 @@ h1 em {
   }
 
   .hero-benefits li + li::before { inset-block: 21px; }
-  .hero-benefits svg { width: 21px; height: 21px; margin-right: 7px; }
+  .hero-benefits svg { width: 21px; height: 21px; }
+  .benefit-icon { margin-inline-end: 7px; }
 }

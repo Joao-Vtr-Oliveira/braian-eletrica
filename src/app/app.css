@@ -1,3 +1,7 @@
+:host([inert]), .effects-paused {
+  --energy-play-state: paused;
+}
+
 .site-footer {
   padding-block: 28px;
   background: var(--night);
@@ -17,7 +21,13 @@
   font-size: .8125rem;
 }
 
-.back-to-top {
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+
+.back-to-top, .effects-toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -27,4 +37,18 @@
 }
 
 .back-to-top:hover { color: var(--yellow); }
-.back-to-top svg { width: 16px; }
+.footer-actions svg { width: 16px; height: 16px; }
+
+.effects-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.effects-toggle:hover { color: var(--yellow); }
+
+@media (prefers-reduced-motion: reduce) {
+  .effects-toggle { display: none; }
+}

@@ -6,7 +6,7 @@ import { contactDetails } from '../shared/contact-details';
   selector: 'app-hero',
   imports: [LucideArrowDown, LucideArrowUpRight, LucideHouse, LucideShieldCheck, LucideZap],
   templateUrl: './hero.html',
-  styleUrl: './hero.css',
+  styleUrls: ['./hero.css', './hero-energy.css'],
 })
 export class Hero {
   protected readonly whatsapp = contactDetails.whatsapp;

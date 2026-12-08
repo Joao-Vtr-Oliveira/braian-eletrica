@@ -5,8 +5,9 @@
       <img src="imagens/quadro-eletrico-mobile.webp" alt="" width="700" height="466" fetchpriority="high" />
     </picture>
     <svg class="hero-circuit" viewBox="0 0 440 520" fill="none">
-      <path d="M373 -10 108 272H239L15 530" />
+      <path id="trilha-principal" d="M373 -10 108 272H239L15 530" pathLength="100" />
       <path class="circuit-echo" d="M416 -10 155 273H288L63 530" />
+      <use href="#trilha-principal" class="circuit-pulse" />
     </svg>
   </div>
 
@@ -34,8 +35,8 @@
 
 <div class="hero-benefits">
   <ul class="container">
-    <li><svg lucideShieldCheck aria-hidden="true"></svg> Foco em <span>segurança</span></li>
-    <li><svg lucideHouse aria-hidden="true"></svg> Residências e <span>comércios</span></li>
-    <li><svg lucideZap aria-hidden="true"></svg> Atendimento <span>direto</span></li>
+    <li><span class="benefit-icon"><svg lucideShieldCheck aria-hidden="true"></svg></span> Foco em <span>segurança</span></li>
+    <li><span class="benefit-icon"><svg lucideHouse aria-hidden="true"></svg></span> Residências e <span>comércios</span></li>
+    <li><span class="benefit-icon"><svg lucideZap aria-hidden="true"></svg></span> Atendimento <span>direto</span></li>
   </ul>
 </div>

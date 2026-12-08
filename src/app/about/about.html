@@ -7,6 +7,9 @@
         <p>Sou eletricista e trabalho com instalações e manutenção para residências e pequenos comércios. Meu compromisso é explicar o que precisa ser feito e executar o serviço com responsabilidade, do primeiro contato ao acabamento.</p>
       </div>
       <figure class="about-image" appReveal>
+        <svg class="about-image-trace" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path class="circuit-pulse" d="M99.8 5V96Q99.8 99.65 97.6 99.65H.2" pathLength="100" />
+        </svg>
         <div class="image-frame">
           <img src="imagens/multimetro.webp" alt="Multímetro e pontas de teste sobre uma bancada de madeira" width="1000" height="667" loading="lazy" />
         </div>
@@ -14,7 +17,7 @@
       </figure>
     </div>
 
-    <div class="benefits" appReveal>
+    <div class="benefits energy-trail" appReveal>
       <h3 class="eyebrow">Diferenciais</h3>
       <ul>
         @for (benefit of benefits; track benefit.title) {

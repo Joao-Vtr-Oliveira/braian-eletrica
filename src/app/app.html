@@ -1,7 +1,7 @@
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <app-header />
 
-<main id="conteudo" tabindex="-1">
+<main id="conteudo" tabindex="-1" [class.effects-paused]="effectsPaused()">
   <app-hero />
   <app-services />
   <app-about />
@@ -12,6 +12,15 @@
   <div class="container footer-inner">
     <app-brand />
     <p>© {{ year }} Braian Melquíades Elétrica.</p>
-    <a class="back-to-top" href="#inicio">Voltar ao topo <svg lucideArrowUp aria-hidden="true"></svg></a>
+    <div class="footer-actions">
+      <button type="button" class="effects-toggle" (click)="effectsPaused.update(paused => !paused)">
+        @if (effectsPaused()) {
+          <svg lucidePlay aria-hidden="true"></svg> Retomar efeitos
+        } @else {
+          <svg lucidePause aria-hidden="true"></svg> Pausar efeitos
+        }
+      </button>
+      <a class="back-to-top" href="#inicio">Voltar ao topo <svg lucideArrowUp aria-hidden="true"></svg></a>
+    </div>
   </div>
 </footer>

@@ -23,6 +23,9 @@
 }
 
 .service-card {
+  --trail-color: #b97b00;
+  --trail-inset: 12px;
+  --trail-delay: .65s;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -32,6 +35,9 @@
   background: #fff;
   transition: box-shadow .22s ease, border-color .22s ease, translate .22s ease;
 }
+
+.service-card:nth-child(2) { --trail-delay: 1.6s; }
+.service-card:nth-child(3) { --trail-delay: 2.55s; }
 
 .service-card:is(:hover, :focus-within) {
   border-color: #c39715;

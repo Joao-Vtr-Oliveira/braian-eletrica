@@ -16,6 +16,7 @@
   --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --gutter: clamp(16px, 5vw, 80px);
   --header-height: 65px;
+  --energy-cycle: 7.5s;
   font-family: 'Manrope Variable', system-ui, sans-serif;
   color: var(--white);
   background: var(--night);
@@ -106,6 +107,43 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .social-icon { width: 20px; height: 20px; fill: currentColor; }
 
 .image-frame { overflow: hidden; }
+
+.circuit-pulse {
+  opacity: 0;
+  stroke-linecap: round;
+  stroke-dasharray: 14 100;
+  stroke-dashoffset: 14;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .circuit-pulse {
+    animation: energy-pulse var(--energy-cycle) linear var(--pulse-delay, 0s) infinite;
+    animation-play-state: var(--energy-play-state, running);
+  }
+
+  @keyframes energy-pulse {
+    5%, 20% { opacity: var(--pulse-opacity, 1); }
+    28%, 100% { opacity: 0; stroke-dashoffset: -100; }
+  }
+
+  .energy-trail { position: relative; }
+
+  .energy-trail::after {
+    content: '';
+    position: absolute;
+    inset: -1px var(--trail-inset, 0) auto;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--trail-color, var(--yellow)), transparent)
+      -60% 0 / 35% 100% no-repeat;
+    animation: energy-trail var(--energy-cycle) linear var(--trail-delay, 0s) infinite;
+    animation-play-state: var(--energy-play-state, running);
+  }
+
+  @keyframes energy-trail {
+    to, 24% { background-position-x: 160%; }
+  }
+}
 
 .image-frame img {
   filter: brightness(var(--image-brightness, .85)) saturate(var(--image-saturation, .88));
