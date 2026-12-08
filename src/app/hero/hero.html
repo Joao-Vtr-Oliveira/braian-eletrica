@@ -1,0 +1,41 @@
+<section id="inicio" class="hero" aria-labelledby="titulo-principal" tabindex="-1">
+  <div class="hero-media" aria-hidden="true">
+    <picture>
+      <source media="(min-width: 760px)" srcset="imagens/quadro-eletrico.webp" />
+      <img src="imagens/quadro-eletrico-mobile.webp" alt="" width="700" height="466" fetchpriority="high" />
+    </picture>
+    <svg class="hero-circuit" viewBox="0 0 440 520" fill="none">
+      <path d="M373 -10 108 272H239L15 530" />
+      <path class="circuit-echo" d="M416 -10 155 273H288L63 530" />
+    </svg>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Instalação <span>·</span> Manutenção</p>
+      <h1 id="titulo-principal">Soluções elétricas<br class="desktop-break" /> com <em>segurança.</em></h1>
+      <p class="hero-description">
+        Instalações e manutenção elétrica para residências e pequenos comércios em Betim, Contagem e algumas regiões de Belo Horizonte.
+      </p>
+      <div class="hero-actions">
+        <a class="button" [href]="whatsapp" target="_blank" rel="noopener">
+          <svg class="social-icon" aria-hidden="true"><use href="icones.svg#whatsapp" /></svg>
+          Solicitar orçamento
+          <svg lucideArrowUpRight class="cta-arrow" aria-hidden="true"></svg>
+        </a>
+        <a class="hero-secondary" href="#servicos">
+          Ver serviços <svg lucideArrowDown aria-hidden="true"></svg>
+        </a>
+      </div>
+    </div>
+    <span class="hero-marker" aria-hidden="true"><svg lucideZap></svg> Elétrica residencial e comercial</span>
+  </div>
+</section>
+
+<div class="hero-benefits">
+  <ul class="container">
+    <li><svg lucideShieldCheck aria-hidden="true"></svg> Foco em <span>segurança</span></li>
+    <li><svg lucideHouse aria-hidden="true"></svg> Residências e <span>comércios</span></li>
+    <li><svg lucideZap aria-hidden="true"></svg> Atendimento <span>direto</span></li>
+  </ul>
+</div>

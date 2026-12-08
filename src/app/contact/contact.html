@@ -1,0 +1,44 @@
+<section id="contato" class="contact section-space" aria-labelledby="titulo-contato" tabindex="-1">
+  <svg class="contact-circuit" viewBox="0 0 525 540" fill="none" aria-hidden="true">
+    <path d="M515 -24 171 269H341L61 553M469 -24 124 269H295L15 553" />
+  </svg>
+
+  <div class="container contact-grid">
+    <div class="contact-copy" appReveal>
+      <p class="eyebrow">Contato</p>
+      <h2 id="titulo-contato">Vamos conversar sobre o seu serviço?</h2>
+      <p>Me conte o que você precisa pelo WhatsApp para tirar dúvidas ou solicitar um orçamento.</p>
+      <a class="button button-dark" [href]="details.whatsapp" target="_blank" rel="noopener">
+        <svg class="social-icon" aria-hidden="true"><use href="icones.svg#whatsapp" /></svg>
+        Chamar no WhatsApp
+        <svg lucideArrowUpRight aria-hidden="true"></svg>
+      </a>
+      <p class="service-area">
+        <svg lucideMapPin aria-hidden="true"></svg>
+        Atendimento em Betim, Contagem e algumas regiões de Belo Horizonte.
+      </p>
+    </div>
+
+    <address class="contact-links" appReveal>
+      <a [href]="details.whatsapp" target="_blank" rel="noopener">
+        <span class="contact-icon">
+          <svg class="social-icon" aria-hidden="true"><use href="icones.svg#whatsapp" /></svg>
+        </span>
+        <span><small>WhatsApp</small>{{ details.phoneLabel }}</span>
+        <svg lucideArrowUpRight class="link-arrow" aria-hidden="true"></svg>
+      </a>
+      <a [href]="'mailto:' + details.email">
+        <span class="contact-icon"><svg lucideMail aria-hidden="true"></svg></span>
+        <span><small>E-mail</small>{{ details.email }}</span>
+        <svg lucideArrowUpRight class="link-arrow" aria-hidden="true"></svg>
+      </a>
+      <a [href]="'https://www.instagram.com/' + details.instagram + '/'" target="_blank" rel="noopener">
+        <span class="contact-icon">
+          <svg class="social-icon" aria-hidden="true"><use href="icones.svg#instagram" /></svg>
+        </span>
+        <span><small>Instagram</small>{{ details.instagram }}</span>
+        <svg lucideArrowUpRight class="link-arrow" aria-hidden="true"></svg>
+      </a>
+    </address>
+  </div>
+</section>

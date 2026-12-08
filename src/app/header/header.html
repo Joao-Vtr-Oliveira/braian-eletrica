@@ -1,0 +1,30 @@
+<header class="site-header" (keydown.escape)="closeMenu(menuToggle)">
+  <div class="container header-inner">
+    <app-brand (click)="menuOpen.set(false)" />
+    <button
+      #menuToggle
+      type="button"
+      class="menu-toggle"
+      aria-controls="navegacao"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      (click)="menuOpen.update(open => !open)"
+    >
+      @if (menuOpen()) {
+        <svg lucideX aria-hidden="true"></svg>
+      } @else {
+        <svg lucideMenu aria-hidden="true"></svg>
+      }
+    </button>
+
+    <nav id="navegacao" class="navigation" [class.open]="menuOpen()" aria-label="Navegação principal">
+      @for (link of links; track link.id) {
+        <a [href]="'#' + link.id" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      }
+    </nav>
+
+    <a class="button header-cta" [href]="whatsapp" target="_blank" rel="noopener">
+      Falar no WhatsApp <svg lucideArrowUpRight aria-hidden="true"></svg>
+    </a>
+  </div>
+</header>

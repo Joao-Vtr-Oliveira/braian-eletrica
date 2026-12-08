@@ -1,0 +1,30 @@
+<section id="sobre" class="about section-space" aria-labelledby="titulo-sobre" tabindex="-1">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-copy" appReveal>
+        <p class="eyebrow">Sobre mim</p>
+        <h2 id="titulo-sobre">Braian <span>Melquíades</span></h2>
+        <p>Sou eletricista e trabalho com instalações e manutenção para residências e pequenos comércios. Meu compromisso é explicar o que precisa ser feito e executar o serviço com responsabilidade, do primeiro contato ao acabamento.</p>
+      </div>
+      <figure class="about-image" appReveal>
+        <img src="imagens/multimetro.webp" alt="Multímetro e pontas de teste sobre uma bancada de madeira" width="1000" height="667" loading="lazy" />
+        <span aria-hidden="true"><svg lucideZap></svg></span>
+      </figure>
+    </div>
+
+    <div class="benefits" appReveal>
+      <h3 class="eyebrow">Diferenciais</h3>
+      <ul>
+        @for (benefit of benefits; track benefit.title) {
+          <li>
+            <svg [lucideIcon]="benefit.icon" aria-hidden="true"></svg>
+            <div>
+              <h4>{{ benefit.title }}</h4>
+              <p>{{ benefit.text }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

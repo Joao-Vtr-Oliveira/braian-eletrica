@@ -1,0 +1,26 @@
+<section id="servicos" class="services section-space" aria-labelledby="titulo-servicos" tabindex="-1">
+  <div class="container">
+    <div class="section-intro" appReveal>
+      <div>
+        <p class="eyebrow">Serviços</p>
+        <h2 id="titulo-servicos">Como posso ajudar?</h2>
+      </div>
+      <p>Da instalação de um novo ponto de energia à correção de uma falha, conte com atendimento profissional.</p>
+    </div>
+    <div class="service-grid">
+      @for (service of services; track service.title; let index = $index) {
+        <article class="service-card" appReveal>
+          <div class="card-top">
+            <span class="service-icon"><svg [lucideIcon]="service.icon" aria-hidden="true"></svg></span>
+            <span class="service-number" aria-hidden="true">/ 0{{ index + 1 }}</span>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <a [href]="whatsapp" target="_blank" rel="noopener" [attr.aria-label]="'Pedir orçamento: ' + service.title">
+            Pedir orçamento <svg lucideArrowUpRight aria-hidden="true"></svg>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+.site-footer {
+  padding-block: 28px;
+  background: var(--night);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 24px;
+  row-gap: 18px;
+}
+
+.footer-inner p {
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: .8125rem;
+  font-weight: 750;
+}
+
+.back-to-top:hover { color: var(--yellow); }
+.back-to-top svg { width: 16px; }
