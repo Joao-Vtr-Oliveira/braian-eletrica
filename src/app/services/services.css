@@ -30,12 +30,12 @@
   border: 1px solid #deddd6;
   border-radius: 12px;
   background: #fff;
-  transition: box-shadow .2s ease, border-color .2s ease;
+  transition: box-shadow .22s ease, border-color .22s ease, translate .22s ease;
 }
 
-.service-card:hover, .service-card:focus-within {
+.service-card:is(:hover, :focus-within) {
   border-color: #c39715;
-  box-shadow: 0 10px 30px rgb(23 27 34 / .07);
+  box-shadow: 0 12px 28px rgb(23 27 34 / .1);
 }
 
 .card-top {
@@ -52,7 +52,10 @@
   aspect-ratio: 1;
   border-radius: 9px;
   background: #fff2b8;
+  transition: background-color .22s ease;
 }
+
+.service-card:is(:hover, :focus-within) .service-icon { background-color: var(--yellow); }
 
 .service-number {
   color: var(--ink-muted);
@@ -79,8 +82,16 @@
   font-weight: 800;
 }
 
-.service-card a:hover { text-decoration: underline; }
-.service-card a svg { width: 16px; }
+.service-card a:is(:hover, :focus-visible) { text-decoration: underline; }
+.service-card a svg { width: 16px; transition: transform .22s ease; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-card a:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+}
 
 @media (min-width: 700px) {
   .section-intro { grid-template-columns: 1fr auto; align-items: end; margin-bottom: 34px; }

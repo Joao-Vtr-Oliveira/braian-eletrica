@@ -58,10 +58,11 @@
   font-size: clamp(.75rem, 3.3vw, .94rem);
   font-weight: 750;
   overflow-wrap: anywhere;
+  transition: color .22s ease;
 }
 
 .contact-links a + a { border-top: 1px solid var(--line); }
-.contact-links a:hover { color: var(--yellow); }
+.contact-links a:is(:hover, :focus-visible) { color: var(--yellow); }
 .contact-links small { display: block; color: var(--muted); font-size: .75rem; }
 
 .contact-icon {
@@ -72,11 +73,22 @@
   border: 1px solid rgb(255 213 54 / .35);
   border-radius: 8px;
   color: var(--yellow);
+  transition: background-color .22s ease, color .22s ease;
 }
 
 .contact-icon svg { width: 18px; height: 18px; }
-.link-arrow { width: 15px; color: var(--muted); }
-.contact-links a:hover .link-arrow { color: currentColor; }
+
+.contact-links a:is(:hover, :focus-visible) .contact-icon {
+  background-color: var(--yellow);
+  color: var(--night);
+}
+
+.link-arrow { width: 15px; color: var(--muted); transition: color .22s ease, transform .22s ease; }
+.contact-links a:is(:hover, :focus-visible) .link-arrow { color: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-links a:is(:hover, :focus-visible) .link-arrow { transform: translate(3px, -3px); }
+}
 
 @media (min-width: 760px) {
   .contact-grid { grid-template-columns: 1.15fr 1fr; }

@@ -17,6 +17,8 @@
 }
 
 .about-image {
+  --image-brightness: .81;
+  --image-saturation: .86;
   position: relative;
   margin: 0;
   padding: 0 12px 12px 0;
@@ -30,14 +32,16 @@
   border-radius: 12px;
 }
 
-.about-image img {
+.about-image .image-frame {
   position: relative;
+  border-radius: 12px;
+}
+
+.about-image img {
   width: 100%;
   height: auto;
   aspect-ratio: 1.65;
   object-fit: cover;
-  border-radius: 12px;
-  filter: brightness(.81) saturate(.86);
 }
 
 .about-image span {
@@ -70,6 +74,17 @@
 .benefits svg { flex: 0 0 22px; height: 22px; color: var(--yellow); }
 .benefits h4 { font-size: .9375rem; letter-spacing: -.01em; }
 .benefits p { margin-top: 4px; color: var(--muted); font-size: .875rem; }
+
+@media (hover: hover) {
+  .benefits h4 { transition: color .22s ease; }
+  .benefits svg { transition: filter .22s ease, transform .22s ease; }
+  .benefits li:hover h4 { color: var(--yellow); }
+  .benefits li:hover svg { filter: drop-shadow(0 0 6px rgb(255 213 54 / .65)); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .benefits li:hover svg { transform: translateY(-3px); }
+}
 
 @media (min-width: 760px) {
   .about-grid { grid-template-columns: 1fr 1fr; }

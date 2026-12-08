@@ -105,6 +105,21 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .button-dark:hover { background: #263343; }
 .social-icon { width: 20px; height: 20px; fill: currentColor; }
 
+.image-frame { overflow: hidden; }
+
+.image-frame img {
+  filter: brightness(var(--image-brightness, .85)) saturate(var(--image-saturation, .88));
+  transition: filter .4s ease, scale .55s cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (hover: hover) {
+  .image-frame:hover img { filter: brightness(1) saturate(1); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .image-frame:hover img { scale: 1.055; }
+}
+
 @media (min-width: 810px) {
   :root { --header-height: 73px; }
 }
