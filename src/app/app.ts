@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { afterNextRender, Component, ElementRef, inject } from '@angular/core';
 import { LucideArrowUp } from '@lucide/angular';
 import { About } from './about/about';
 import { Contact } from './contact/contact';
@@ -15,4 +16,40 @@ import { Brand } from './shared/brand';
 })
 export class App {
   protected readonly year = new Date().getFullYear();
+
+  constructor() {
+    const document = inject(DOCUMENT);
+    const { nativeElement: root } = inject<ElementRef<HTMLElement>>(ElementRef);
+
+    afterNextRender(() => {
+      const preloader = document.getElementById('abertura');
+      if (!preloader) {
+        root.inert = false;
+        return;
+      }
+
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dismiss = () => {
+        preloader.remove();
+        root.inert = false;
+      };
+
+      // Keep the bolt visible even if Angular renders immediately from cache.
+      window.setTimeout(() => {
+        if (reducedMotion) {
+          dismiss();
+          return;
+        }
+
+        const reveal = preloader.animate(
+          [
+            { clipPath: 'polygon(-24% 0, 100% 0, 100% 100%, 0% 100%)' },
+            { clipPath: 'polygon(100% 0, 100% 0, 100% 100%, 124% 100%)' },
+          ],
+          { duration: 380, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' },
+        );
+        void reveal.finished.then(dismiss, dismiss);
+      }, reducedMotion ? 400 : 1200);
+    });
+  }
 }

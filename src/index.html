@@ -8,8 +8,169 @@
     <meta name="description" content="Braian Melquíades Elétrica: instalações e manutenção em Betim, Contagem e algumas regiões de Belo Horizonte. Solicite um orçamento pelo WhatsApp." />
     <meta name="theme-color" content="#0a0f17" />
     <link rel="icon" type="image/svg+xml" href="marca.svg" />
+    <style>
+      html:has(#abertura) { overflow: hidden; }
+
+      #abertura {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 18px;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0a0f17;
+        color: #ffd536;
+        touch-action: none;
+      }
+
+      #abertura::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+          radial-gradient(circle, rgb(255 213 54 / .12), transparent 32%),
+          radial-gradient(1px 1px at 50% 50%, rgb(255 213 54 / .3) 90%, transparent);
+        background-size: 100% 100%, 24px 24px;
+        mask-image: radial-gradient(ellipse, black, transparent 77%);
+      }
+
+      .abertura-circuito {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .abertura-trilhas { opacity: .18; }
+
+      .abertura-corrente {
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: .22 1;
+        stroke-dashoffset: .22;
+        filter: drop-shadow(0 0 5px currentColor);
+        animation: abertura-corrente .85s .06s ease-in-out both;
+      }
+
+      .abertura-corrente--secundaria { animation-delay: .18s; }
+
+      .abertura-simbolo {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: clamp(96px, 24vw, 124px);
+        aspect-ratio: 1;
+      }
+
+      .abertura-simbolo::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgb(255 213 54 / .36);
+        border-radius: 24%;
+        transform: rotate(45deg);
+        animation: abertura-onda .72s .42s ease-out both;
+      }
+
+      .abertura-simbolo svg {
+        width: 66%;
+        fill: transparent;
+        stroke: currentColor;
+        stroke-width: .9;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        filter: drop-shadow(0 0 14px rgb(255 213 54 / .6));
+        animation: abertura-raio .72s .18s ease-out both;
+      }
+
+      .abertura-marca {
+        font: 700 .6875rem / 1.4 system-ui, sans-serif;
+        letter-spacing: .19em;
+        text-align: center;
+        text-transform: uppercase;
+        animation: abertura-marca .4s .48s ease-out both;
+      }
+
+      .abertura-medidor {
+        width: 72px;
+        height: 3px;
+        background: repeating-linear-gradient(90deg, #ffd536 0 10px, transparent 10px 13px);
+        animation: abertura-medidor 1.05s .08s linear both;
+      }
+
+      @keyframes abertura-corrente {
+        to { stroke-dashoffset: -1; }
+      }
+
+      @keyframes abertura-onda {
+        0% { opacity: 0; transform: rotate(45deg) scale(.75); }
+        26% { opacity: .85; }
+        to { opacity: 0; transform: rotate(45deg) scale(1.48); }
+      }
+
+      @keyframes abertura-raio {
+        from { stroke-dashoffset: 1; transform: scale(.86); }
+        55% { stroke-dashoffset: 0; fill: transparent; transform: scale(1); }
+        70% { fill: currentColor; transform: scale(1.1); }
+        to { fill: currentColor; transform: scale(1); }
+      }
+
+      @keyframes abertura-marca {
+        from { opacity: 0; transform: translateY(5px); }
+      }
+
+      @keyframes abertura-medidor {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .abertura-corrente, .abertura-simbolo::before, .abertura-medidor { display: none; }
+        .abertura-simbolo svg, .abertura-marca { animation: none; }
+        .abertura-simbolo svg { fill: currentColor; }
+      }
+    </style>
+    <noscript><style>#abertura { display: none; }</style></noscript>
   </head>
   <body>
-    <app-root></app-root>
+    <div id="abertura" role="status" aria-label="Carregando a página">
+      <svg class="abertura-circuito" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <path id="trilha-superior" pathLength="1" d="M-20 110h247l61 61h70l74 74" />
+          <path id="trilha-inferior" pathLength="1" d="M920 560H654l-72-72h-52l-81-81" />
+          <path id="trilha-esquerda" pathLength="1" d="M-20 506h169l113-113h65l61-61" />
+          <path id="trilha-direita" pathLength="1" d="M920 163H733l-87 87h-74l-61 61" />
+        </defs>
+        <g class="abertura-trilhas">
+          <use href="#trilha-superior" /><use href="#trilha-inferior" />
+          <use href="#trilha-esquerda" /><use href="#trilha-direita" />
+          <circle cx="432" cy="245" r="3" /><circle cx="449" cy="407" r="3" />
+          <circle cx="388" cy="332" r="3" /><circle cx="511" cy="311" r="3" />
+        </g>
+        <g class="abertura-corrente">
+          <use href="#trilha-superior" /><use href="#trilha-inferior" />
+        </g>
+        <g class="abertura-corrente abertura-corrente--secundaria">
+          <use href="#trilha-esquerda" /><use href="#trilha-direita" />
+        </g>
+      </svg>
+      <div class="abertura-simbolo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false">
+          <path d="M23.5 5 10.5 22h8L15 35l14.5-19h-9L23.5 5Z" pathLength="1" />
+        </svg>
+      </div>
+      <span class="abertura-marca" aria-hidden="true">Braian Melquíades Elétrica</span>
+      <span class="abertura-medidor" aria-hidden="true"></span>
+    </div>
+    <noscript>Ative o JavaScript para visualizar a página da Braian Melquíades Elétrica.</noscript>
+    <app-root inert></app-root>
   </body>
 </html>

@@ -10,7 +10,6 @@
   padding-block: clamp(46px, 9vw, 108px) clamp(170px, 51vw, 340px);
 }
 
-.hero-copy { animation: hero-in .7s ease-out both; }
 .hero-copy .eyebrow span { opacity: .6; }
 
 h1 {
@@ -129,10 +128,6 @@ h1 em {
 
 .hero-benefits li + li { border-left: 1px solid var(--line); }
 .hero-benefits svg { width: 19px; height: 19px; color: var(--yellow); }
-
-@keyframes hero-in {
-  from { opacity: 0; transform: translateY(12px); }
-}
 
 @keyframes circuit-glow {
   50% { opacity: .5; }
